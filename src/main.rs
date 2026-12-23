@@ -66,7 +66,7 @@ fn app() -> Element {
                     button { class: "utama", onclick: move |_| form.set(Some(Job::default())), "Servisan baru" }
                 }
                 if rows.is_empty() { p { class: "kosong", "Belum ada catatan di sini." } }
-                for j in rows { Kartu { key: "{j.id}", j, jobs, form } }
+              for j in rows { Kartu { key: "{j.id}", j: j.clone(), jobs, form } }
             }
         }
         if form().is_some() { Formulir { jobs, form } }
